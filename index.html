@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DMV Therapist License Navigator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell home-mode signed-out" id="appShell">
+      <aside class="sidebar" aria-label="License search controls">
+        <div class="brand">
+          <h1>DMV Therapist License Navagator</h1>
+        </div>
+
+        <div class="pathway-card">
+          <span>Goal:</span>
+          <strong id="sidebarResult">Answer the questions to build a pathway.</strong>
+        </div>
+
+        <div class="sidebar-panel auth-panel">
+          <span class="sidebar-label">Account</span>
+          <p id="authCurrentUser" class="auth-current">Sign in to save progress on this device.</p>
+          <div id="authForm" class="auth-form">
+            <input id="authEmailInput" type="email" placeholder="Email" autocomplete="email" />
+            <input id="authPasswordInput" type="password" placeholder="Password" autocomplete="current-password" />
+            <button id="authSignInButton" type="button">Sign In</button>
+          </div>
+          <button id="authSignOutButton" class="secondary-action" type="button" hidden>Sign Out</button>
+        </div>
+
+        <div class="sidebar-panel">
+          <span class="sidebar-label">Your answers</span>
+          <dl class="sidebar-facts">
+            <div>
+              <dt>Status</dt>
+              <dd>
+                <select id="sidebarStatusSelect" aria-label="Current license status">
+                  <option value="none">No License</option>
+                  <option value="provisional">Provisional License</option>
+                  <option value="full">Full License</option>
+                </select>
+              </dd>
+            </div>
+            <div>
+              <dt>Action</dt>
+              <dd><select id="sidebarActionSelect" aria-label="Action"></select></dd>
+            </div>
+            <div>
+              <dt>Discipline</dt>
+              <dd><select id="sidebarDegreeSelect" aria-label="Discipline"></select></dd>
+            </div>
+            <div id="sidebarCurrentRow">
+              <dt>Current</dt>
+              <dd><select id="sidebarFromStateSelect" aria-label="Current license state"></select></dd>
+            </div>
+            <div id="sidebarTargetRow">
+              <dt>Target</dt>
+              <dd><select id="sidebarStateSelect" aria-label="Target state"></select></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="sidebar-panel">
+          <div class="progress-heading">
+            <span class="sidebar-label">Checklist</span>
+            <strong id="sidebarProgressText">0 of 0</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="sidebarProgressBar"></span>
+          </div>
+          <p id="sidebarNextStep" class="next-step">Choose a pathway to see the first step.</p>
+        </div>
+
+        <div class="notice">
+          <span>Use this as a workflow guide. Confirm requirements against each board to ensure accuracy.</span>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="auth-gate" id="authGate" aria-labelledby="authGateTitle">
+          <p class="kicker">Start here</p>
+          <h2 id="authGateTitle">Sign in</h2>
+          <p id="authGateCopy">Enter your email to load your saved pathway answers and checklist progress on this device.</p>
+          <div class="auth-gate-form sign-in-form">
+            <div class="auth-field">
+              <label for="authGateEmailInput">Email</label>
+              <input id="authGateEmailInput" type="email" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <div class="auth-field">
+              <label for="authGatePasswordInput">Password</label>
+              <input id="authGatePasswordInput" type="password" placeholder="Password" autocomplete="current-password" />
+            </div>
+            <button id="authGateButton" type="button">Sign In</button>
+          </div>
+          <div class="create-account-panel" hidden>
+            <div class="auth-gate-form create-account-form">
+              <div class="auth-field">
+                <label for="authGateFirstNameInput">First Name</label>
+                <input id="authGateFirstNameInput" type="text" placeholder="First name" autocomplete="given-name" />
+              </div>
+              <div class="auth-field">
+                <label for="authGateLastNameInput">Last Name</label>
+                <input id="authGateLastNameInput" type="text" placeholder="Last name" autocomplete="family-name" />
+              </div>
+              <div class="auth-field">
+                <label for="authGateCreateEmailInput">Email</label>
+                <input id="authGateCreateEmailInput" type="email" placeholder="you@example.com" autocomplete="email" />
+              </div>
+              <div class="auth-field">
+                <label for="authGateCreatePasswordInput">Password</label>
+                <input id="authGateCreatePasswordInput" type="password" placeholder="Create a password" autocomplete="new-password" />
+              </div>
+              <button id="authCreateButton" type="button">Create Account</button>
+            </div>
+          </div>
+          <div class="reset-password-panel" hidden>
+            <div class="auth-gate-form reset-password-form">
+              <div class="auth-field">
+                <label for="authResetEmailInput">Email</label>
+                <input id="authResetEmailInput" type="email" placeholder="you@example.com" autocomplete="email" />
+              </div>
+              <button id="authResetButton" type="button">Send Reset Link</button>
+            </div>
+          </div>
+          <div class="auth-secondary-actions">
+            <button id="authModeToggle" class="auth-mode-toggle" type="button">New Here? Create An Account!</button>
+            <button id="authForgotButton" class="auth-text-button" type="button">Forgot Password?</button>
+          </div>
+          <p id="authGateMessage" class="auth-message" aria-live="polite"></p>
+        </section>
+
+        <section class="questionnaire" aria-labelledby="questionnaireTitle">
+          <div class="questionnaire-heading">
+            <p class="kicker">Start here</p>
+            <h2 id="questionnaireTitle">Where are you in the licensure process?</h2>
+          </div>
+
+          <fieldset class="status-group">
+            <legend>Current license status</legend>
+            <label class="choice-card">
+              <input type="radio" name="licenseStatus" value="none" />
+              <span>
+                <strong>No License</strong>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="licenseStatus" value="provisional" />
+              <span>
+                <strong>Provisional License</strong>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="licenseStatus" value="full" />
+              <span>
+                <strong>Full License</strong>
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="question-flow" id="questionFlow"></div>
+
+          <div class="question-grid logic-controls" aria-hidden="true">
+            <section class="control-group light-control is-hidden" id="disciplineGroup" hidden>
+              <label for="degreeSelect">Discipline</label>
+              <select id="degreeSelect"></select>
+            </section>
+
+            <section class="control-group light-control is-hidden" id="currentStateGroup" hidden>
+              <label for="fromStateSelect">Where are you licensed now?</label>
+              <select id="fromStateSelect"></select>
+            </section>
+
+            <section class="control-group light-control is-hidden" id="intentGroup" hidden>
+              <label for="intentSelect">What do you want to do?</label>
+              <select id="intentSelect">
+                <option value="">Choose an action</option>
+              </select>
+            </section>
+
+            <section class="control-group light-control is-hidden" id="targetStateGroup" hidden>
+              <label for="stateSelect" id="targetStateLabel">Where do you want your first license?</label>
+              <select id="stateSelect"></select>
+            </section>
+          </div>
+
+          <div class="question-actions is-hidden" id="questionActions" hidden>
+            <button id="startButton" type="button">View my pathway</button>
+          </div>
+
+          <select id="goalSelect" hidden></select>
+        </section>
+
+        <section class="result-section" aria-live="polite">
+          <header class="page-header">
+            <div>
+              <h2 id="resultTitle"></h2>
+              <p id="resultContext" class="result-context"></p>
+            </div>
+          </header>
+
+          <section class="layout-grid">
+            <div class="panel checklist-panel">
+              <div class="panel-heading">
+                <h3>Steps</h3>
+                <button id="resetButton" type="button">Reset</button>
+              </div>
+              <ol id="stepsList" class="steps-list"></ol>
+            </div>
+
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./license-data.js"></script>
+    <script src="./document-downloads.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
